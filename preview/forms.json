@@ -1,1 +1,1964 @@
-{}
+{
+  "car": [
+    {
+      "id": "contract_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Данные Продавца"
+    },
+    {
+      "id": "seller_fio",
+      "label": "ФИО Продавца (полностью)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "seller_birth",
+      "label": "Дата рождения",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "seller_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "seller_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "seller_p_issued",
+      "label": "Кем выдан паспорт",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "seller_p_date",
+      "label": "Дата выдачи паспорта",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "seller_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "seller_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Данные Покупателя"
+    },
+    {
+      "id": "buyer_fio",
+      "label": "ФИО Покупателя (полностью)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "buyer_birth",
+      "label": "Дата рождения",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "buyer_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "buyer_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "buyer_p_issued",
+      "label": "Кем выдан паспорт",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "buyer_p_date",
+      "label": "Дата выдачи паспорта",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "buyer_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "buyer_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Данные Автомобиля"
+    },
+    {
+      "id": "car_make_model",
+      "label": "Марка и модель авто",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "car_year",
+      "label": "Год выпуска",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "car_vin",
+      "label": "VIN-номер",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "car_plate",
+      "label": "Государственный номер",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "car_engine",
+      "label": "Номер двигателя",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "car_body",
+      "label": "Номер кузова",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "car_chassis",
+      "label": "Номер шасси (если нет, пишите \"Отсутствует\")",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "car_color",
+      "label": "Цвет кузова",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Документы и сделка"
+    },
+    {
+      "id": "pts_series",
+      "label": "Серия ПТС",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "pts_num",
+      "label": "Номер ПТС",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "pts_date",
+      "label": "Дата выдачи ПТС",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "pts_issued_by",
+      "label": "Кем выдан ПТС",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "sts_series",
+      "label": "Серия СТС",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "sts_num",
+      "label": "Номер СТС",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "keys_count",
+      "label": "Количество комплектов ключей",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "price",
+      "label": "Стоимость автомобиля (цифрами)",
+      "type": "money",
+      "required": true
+    }
+  ],
+  "rent": [
+    {
+      "id": "contract_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Арендодатель (Хозяин)"
+    },
+    {
+      "id": "landlord_fio",
+      "label": "ФИО Арендодателя",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_p_issued",
+      "label": "Кем выдан паспорт",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "landlord_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Арендатор (Жилец)"
+    },
+    {
+      "id": "tenant_fio",
+      "label": "ФИО Арендатора",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_p_issued",
+      "label": "Кем выдан паспорт",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "tenant_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Квартира и условия"
+    },
+    {
+      "id": "property_address",
+      "label": "Точный адрес квартиры",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "property_cad_num",
+      "label": "Кадастровый номер",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "property_area",
+      "label": "Площадь квартиры (кв.м)",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "id": "ownership_doc",
+      "label": "Документ на собственность (напр. Выписка ЕГРН)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "residents_fio",
+      "label": "Кто будет проживать (ФИО всех жильцов)",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "id": "keys_count",
+      "label": "Количество ключей",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "start_date",
+      "label": "Дата заезда",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "end_date",
+      "label": "Дата окончания договора",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "notice_days",
+      "label": "За сколько дней предупреждать о выезде",
+      "type": "number",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Оплата"
+    },
+    {
+      "id": "rent_price",
+      "label": "Арендная плата в месяц (цифрами)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "payment_day",
+      "label": "До какого числа платить каждый месяц",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "utility_bills",
+      "label": "Какие ЖКУ оплачивает жилец (напр. свет, вода, интернет)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "deposit_price",
+      "label": "Сумма залога",
+      "type": "money",
+      "required": true
+    }
+  ],
+  "commercial": [
+    {
+      "id": "contract_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Арендодатель"
+    },
+    {
+      "id": "landlord_name",
+      "label": "Наименование (ООО/ИП/ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_rep",
+      "label": "В лице кого (ФИО подписанта)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_base",
+      "label": "Действует на основании (Устав/Доверенность)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_ogrn",
+      "label": "ОГРН/ОГРНИП",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "landlord_address",
+      "label": "Юридический адрес",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "landlord_bank",
+      "label": "Банк",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "landlord_account",
+      "label": "Расчетный счет",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "landlord_bik",
+      "label": "БИК",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "landlord_corr",
+      "label": "Корр. счет",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Арендатор"
+    },
+    {
+      "id": "tenant_name",
+      "label": "Наименование (ООО/ИП/ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_rep",
+      "label": "В лице кого (ФИО подписанта)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_base",
+      "label": "Действует на основании",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_ogrn",
+      "label": "ОГРН/ОГРНИП",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "tenant_address",
+      "label": "Юридический адрес",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "tenant_bank",
+      "label": "Банк",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "tenant_account",
+      "label": "Расчетный счет",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "tenant_bik",
+      "label": "БИК",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "tenant_corr",
+      "label": "Корр. счет",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Помещение и условия"
+    },
+    {
+      "id": "address",
+      "label": "Адрес помещения",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "premises_area",
+      "label": "Площадь (кв.м)",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "id": "floor",
+      "label": "Этаж",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "cad_num",
+      "label": "Кадастровый номер",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "purpose",
+      "label": "Цель использования (напр. офис, склад)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "start_date",
+      "label": "Дата начала аренды",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "end_date",
+      "label": "Дата окончания аренды",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "handover_days",
+      "label": "Дней на передачу по акту",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "notice_days",
+      "label": "За сколько дней предупреждать о расторжении",
+      "type": "number",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Оплата"
+    },
+    {
+      "id": "rent_price",
+      "label": "Арендная плата в месяц (цифрами)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "nds_status",
+      "label": "НДС (включен / не облагается)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "payment_day",
+      "label": "До какого числа платить",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "penalty_rate",
+      "label": "Пени за просрочку (% в день)",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "service": [
+    {
+      "id": "contract_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Заказчик"
+    },
+    {
+      "id": "customer_name",
+      "label": "Наименование (ООО/ИП/ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_rep",
+      "label": "В лице кого (ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_base",
+      "label": "Действует на основании",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_address",
+      "label": "Адрес/Регистрация",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_p_series",
+      "label": "Серия паспорта (если физлицо, иначе прочерк)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "customer_bank",
+      "label": "Банк",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "customer_account",
+      "label": "Расчетный счет",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "customer_bik",
+      "label": "БИК",
+      "type": "text",
+      "required": false
+    },
+    {
+      "type": "header",
+      "label": "Исполнитель"
+    },
+    {
+      "id": "contractor_name",
+      "label": "Наименование (ООО/ИП/ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_rep",
+      "label": "В лице кого (ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_base",
+      "label": "Действует на основании",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_address",
+      "label": "Адрес/Регистрация",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_p_series",
+      "label": "Серия паспорта (если физлицо, иначе прочерк)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contractor_bank",
+      "label": "Банк",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "contractor_account",
+      "label": "Расчетный счет",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "contractor_bik",
+      "label": "БИК",
+      "type": "text",
+      "required": false
+    },
+    {
+      "type": "header",
+      "label": "Условия услуг"
+    },
+    {
+      "id": "service_description",
+      "label": "Подробное описание услуг",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "id": "service_location",
+      "label": "Место оказания услуг (или онлайн)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "start_date",
+      "label": "Дата начала",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "end_date",
+      "label": "Дата окончания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "defect_fix_days",
+      "label": "Дней на устранение недостатков",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "acceptance_days",
+      "label": "Дней на подписание акта приемки",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "notice_days",
+      "label": "Дней на уведомление о расторжении",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "penalty_rate",
+      "label": "Пени за просрочку (% в день)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Оплата"
+    },
+    {
+      "id": "price",
+      "label": "Общая стоимость услуг (цифрами)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "payment_terms",
+      "label": "Порядок оплаты (напр. 100% предоплата)",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "work": [
+    {
+      "id": "contract_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Работодатель"
+    },
+    {
+      "id": "employer_name",
+      "label": "Название компании",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employer_rep",
+      "label": "В лице (ФИО руководителя)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employer_base",
+      "label": "Действует на основании",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employer_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employer_kpp",
+      "label": "КПП",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "employer_address",
+      "label": "Юридический адрес",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Работник"
+    },
+    {
+      "id": "employee_fio",
+      "label": "ФИО Работника (полностью)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employee_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employee_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employee_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employee_p_date",
+      "label": "Дата выдачи",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "employee_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "employee_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employee_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employee_snils",
+      "label": "СНИЛС",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "employee_bank",
+      "label": "Банк для ЗП",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "employee_account",
+      "label": "Счет для ЗП",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "employee_bik",
+      "label": "БИК банка",
+      "type": "text",
+      "required": false
+    },
+    {
+      "type": "header",
+      "label": "Условия работы"
+    },
+    {
+      "id": "position",
+      "label": "Должность",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "workplace_address",
+      "label": "Фактическое место работы (адрес)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "job_type",
+      "label": "Тип работы (основная / по совместительству)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "start_date",
+      "label": "Дата выхода на работу",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "probation_months",
+      "label": "Испытательный срок (мес)",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "work_schedule",
+      "label": "График (напр. 5/2 с 09:00 до 18:00)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "break_time",
+      "label": "Перерыв (напр. 1 час)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Зарплата"
+    },
+    {
+      "id": "salary_amount",
+      "label": "Оклад в месяц (рублей)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "advance_date",
+      "label": "Дата выплаты аванса (число)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "id": "salary_date",
+      "label": "Дата выплаты остатка (число)",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "power": [
+    {
+      "id": "document_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город выдачи",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "issue_date",
+      "label": "Дата совершения доверенности",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Представляемый (Кто доверяет)"
+    },
+    {
+      "id": "principal_fio",
+      "label": "ФИО полностью",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "principal_birth",
+      "label": "Дата рождения",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "principal_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "principal_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "principal_p_issued",
+      "label": "Кем выдан паспорт",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "principal_p_date",
+      "label": "Дата выдачи паспорта",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "principal_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "principal_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Представитель (Кому доверяют)"
+    },
+    {
+      "id": "rep_fio",
+      "label": "ФИО полностью",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "rep_birth",
+      "label": "Дата рождения",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "rep_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "rep_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "rep_p_issued",
+      "label": "Кем выдан паспорт",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "rep_p_date",
+      "label": "Дата выдачи паспорта",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "rep_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "rep_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Полномочия"
+    },
+    {
+      "id": "delegation_status",
+      "label": "Право передоверия (напр. без права передоверия)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "expiration_date",
+      "label": "Срок действия доверенности (до какого числа)",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "claim": [
+    {
+      "type": "header",
+      "label": "Реквизиты"
+    },
+    {
+      "id": "receiver_name",
+      "label": "Кому (ФИО или Название должника)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "receiver_inn",
+      "label": "ИНН должника",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "receiver_address",
+      "label": "Адрес должника",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "sender_name",
+      "label": "От кого (Ваше ФИО или Название)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "sender_inn",
+      "label": "Ваш ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "sender_address",
+      "label": "Ваш адрес",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "sender_phone",
+      "label": "Ваш телефон",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "sender_email",
+      "label": "Ваш E-mail",
+      "type": "text",
+      "required": false
+    },
+    {
+      "type": "header",
+      "label": "Суть претензии"
+    },
+    {
+      "id": "current_date",
+      "label": "Дата составления претензии",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "contract_date",
+      "label": "Дата заключения нарушенного договора",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "contract_num",
+      "label": "Номер нарушенного договора",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "breach_description",
+      "label": "В чем суть нарушения (напр. не оплатили товар)",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "id": "penalty_clause",
+      "label": "Пункт договора о неустойке (напр. 5.1)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Требования"
+    },
+    {
+      "id": "debt_sum",
+      "label": "Сумма основного долга (руб.)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "penalty_sum",
+      "label": "Сумма неустойки/пени (руб.)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "total_sum",
+      "label": "Общая сумма требований (долг + пени)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "deadline_date",
+      "label": "Срок оплаты (до какого числа)",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "suit": [
+    {
+      "type": "header",
+      "label": "Суд и стороны"
+    },
+    {
+      "id": "court_name",
+      "label": "Название суда (напр. Арбитражный суд г. Москвы)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "court_address",
+      "label": "Адрес суда",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "plaintiff_name",
+      "label": "Истец (Ваше ФИО/Название)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "plaintiff_inn",
+      "label": "Ваш ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "plaintiff_address",
+      "label": "Ваш адрес",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "plaintiff_phone",
+      "label": "Ваш телефон",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "plaintiff_email",
+      "label": "Ваш E-mail",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "defendant_name",
+      "label": "Ответчик (ФИО/Название должника)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "defendant_ident",
+      "label": "Идентификатор ответчика (ИНН, СНИЛС или паспорт)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "defendant_address",
+      "label": "Адрес ответчика",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "defendant_phone",
+      "label": "Телефон ответчика",
+      "type": "text",
+      "required": false
+    },
+    {
+      "type": "header",
+      "label": "Иск"
+    },
+    {
+      "id": "current_date",
+      "label": "Дата подачи иска",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "claim_sum",
+      "label": "Цена иска (Общая сумма, руб.)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "duty_sum",
+      "label": "Размер уплаченной госпошлины (руб.)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Суть спора"
+    },
+    {
+      "id": "contract_date",
+      "label": "Дата заключения договора",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "contract_num",
+      "label": "Номер договора",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "contract_subject",
+      "label": "Предмет договора (напр. поставка товара)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "breach_description",
+      "label": "Как нарушили договор",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "id": "penalty_clause",
+      "label": "Пункт договора о неустойке",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "debt_sum",
+      "label": "Сумма долга",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "penalty_sum",
+      "label": "Сумма неустойки",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "claim_date",
+      "label": "Дата направления досудебной претензии",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "receipt": [
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Кто получил деньги"
+    },
+    {
+      "id": "receiver_fio",
+      "label": "ФИО полностью",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "receiver_birth",
+      "label": "Дата рождения",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "receiver_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "receiver_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "receiver_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "receiver_p_date",
+      "label": "Дата выдачи",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "receiver_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "receiver_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Кто передал деньги"
+    },
+    {
+      "id": "payer_fio",
+      "label": "ФИО полностью",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "payer_birth",
+      "label": "Дата рождения",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "payer_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "payer_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "payer_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "payer_p_date",
+      "label": "Дата выдачи",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "payer_p_code",
+      "label": "Код подразделения",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "payer_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Деньги"
+    },
+    {
+      "id": "amount",
+      "label": "Сумма (цифрами)",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "reason",
+      "label": "Основание передачи (например: возврат долга по расписке, за авто)",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "loan": [
+    {
+      "id": "contract_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Заимодавец (Дает деньги)"
+    },
+    {
+      "id": "lender_name",
+      "label": "Наименование (ООО/ИП/ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_rep",
+      "label": "В лице кого (ФИО, если юрлицо)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_base",
+      "label": "Действует на основании",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_ogrn",
+      "label": "ОГРН (для юрлиц)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "lender_p_series",
+      "label": "Серия паспорта (для физлиц)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_address",
+      "label": "Адрес/Регистрация",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "lender_bank",
+      "label": "Банк",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "lender_account",
+      "label": "Расчетный счет",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "lender_bik",
+      "label": "БИК",
+      "type": "text",
+      "required": false
+    },
+    {
+      "type": "header",
+      "label": "Заемщик (Берет деньги)"
+    },
+    {
+      "id": "borrower_name",
+      "label": "Наименование (ООО/ИП/ФИО)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_rep",
+      "label": "В лице кого (ФИО, если юрлицо)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_base",
+      "label": "Действует на основании",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_inn",
+      "label": "ИНН",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_ogrn",
+      "label": "ОГРН (для юрлиц)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "borrower_p_series",
+      "label": "Серия паспорта (для физлиц)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_address",
+      "label": "Адрес/Регистрация",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "borrower_bank",
+      "label": "Банк",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "borrower_account",
+      "label": "Расчетный счет",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "borrower_bik",
+      "label": "БИК",
+      "type": "text",
+      "required": false
+    },
+    {
+      "type": "header",
+      "label": "Условия займа"
+    },
+    {
+      "id": "loan_amount",
+      "label": "Сумма займа",
+      "type": "money",
+      "required": true
+    },
+    {
+      "id": "transfer_method",
+      "label": "Способ передачи (наличными / безналичным переводом)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "return_date",
+      "label": "Дата возврата",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "interest_rate",
+      "label": "Процентная ставка (впишите 0 если без %)",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "id": "penalty_rate",
+      "label": "Пени за просрочку (% в день)",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "gift": [
+    {
+      "id": "contract_num",
+      "label": "Номер документа",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Общие данные"
+    },
+    {
+      "id": "city",
+      "label": "Город подписания",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Дата подписания",
+      "type": "date",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Даритель"
+    },
+    {
+      "id": "donor_name",
+      "label": "ФИО Дарителя",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donor_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donor_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donor_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donor_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Одаряемый"
+    },
+    {
+      "id": "donee_name",
+      "label": "ФИО Одаряемого",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donee_p_series",
+      "label": "Серия паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donee_p_num",
+      "label": "Номер паспорта",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donee_p_issued",
+      "label": "Кем выдан",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "donee_address",
+      "label": "Адрес регистрации",
+      "type": "text",
+      "required": true
+    },
+    {
+      "type": "header",
+      "label": "Подарок"
+    },
+    {
+      "id": "gift_description",
+      "label": "Что дарят (подробное описание)",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "id": "gift_value",
+      "label": "Оценочная стоимость (руб.)",
+      "type": "money",
+      "required": true
+    }
+  ]
+}

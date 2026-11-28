@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru" data-build="yurbot-2026-11-27">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЮрБот</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: white;
+            /* Строгий юридический дизайн: Темно-синий/графитовый градиент */
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding-top: 20px;
+            padding-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 { margin: 0; font-size: 22px; font-weight: 700; }
+        p { margin: 5px 0 0; opacity: 0.8; font-size: 13px; }
+
+        /* Стили карточек */
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s, background 0.2s;
+            cursor: pointer;
+        }
+
+        .card:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.25); }
+        .card-title { font-weight: bold; font-size: 17px; margin-bottom: 4px; display: flex; align-items: center; }
+        .icon { margin-right: 12px; font-size: 20px; }
+        .card-desc { font-size: 12px; opacity: 0.9; line-height: 1.4; }
+
+        /* Сетка шаблонов */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tpl-btn {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        .tpl-btn:active { background: rgba(255, 255, 255, 0.2); }
+
+        /* Поля ввода в анкете */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; font-size: 12px; margin-bottom: 5px; opacity: 0.8; padding-left: 5px; }
+        input, textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Заголовки секций в анкете */
+        .section-title { 
+            font-size: 15px; font-weight: bold; margin: 20px 0 10px; 
+            border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;
+        }
+
+        /* Поле для ИИ генерации */
+        .custom-gen {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Кнопки */
+        .gen-btn {
+            width: 100%; background: #fff; color: #000; border: none; padding: 12px;
+            border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer;
+        }
+        
+        /* Новые кнопки для экрана выбора формата */
+        .btn-primary { 
+            width: 100%; background: #fff; color: #0f2027; border: none; padding: 14px; 
+            border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 10px; 
+        }
+        .btn-secondary { 
+            width: 100%; background: transparent; color: #fff; border: 1px solid #fff; 
+            padding: 14px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; 
+        }
+
+        .back-btn {
+            background: none; border: none; color: white; font-size: 14px; display: flex;
+            align-items: center; cursor: pointer; margin-bottom: 15px; opacity: 0.8; padding: 0;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="main-screen" class="container">
+        <div class="header">
+            <h1>ЮрБот</h1>
+            <p>Выберите услугу для начала работы</p>
+        </div>
+
+        <div class="card" onclick="sendSimpleAction('consultation')">
+            <div class="card-title"><span class="icon">⚖️</span> Консультация</div>
+            <div class="card-desc">Поиск по подключённым нормам УК РФ и КоАП РФ.</div>
+        </div>
+
+        <div class="card" onclick="sendSimpleAction('check_doc')">
+            <div class="card-title"><span class="icon">🔍</span> Проверка документа</div>
+            <div class="card-desc">Предварительный разбор DOCX и PDF с текстом.</div>
+        </div>
+		
+		<div class="card" onclick="sendSimpleAction('check_company')">
+            <div class="card-title"><span class="icon">🕵️‍♂️</span> Проверка контрагента</div>
+            <div class="card-desc">Досье на компанию или ИП по ИНН из базы ФНС.</div>
+        </div>
+
+        <div class="card" onclick="openDocMenu()">
+            <div class="card-title"><span class="icon">📄</span> Составить договор</div>
+            <div class="card-desc">11 шаблонов и черновик по описанию.</div>
+        </div>
+    </div>
+
+    <div id="doc-screen" class="container hidden">
+        <button class="back-btn" onclick="openMainMenu()">← Назад в меню</button>
+        
+        <div class="header" style="margin-bottom: 15px;">
+            <h1>Выбор документа</h1>
+            <p>Типовые шаблоны</p>
+        </div>
+
+        <div class="templates-grid">
+            <div class="tpl-btn" onclick="openFormatChoice('car', '🚗 ДКП Авто')">🚗 ДКП Авто</div>
+            <div class="tpl-btn" onclick="openFormatChoice('rent', '🏠 Аренда жилья')">🏠 Аренда жилья</div>
+            <div class="tpl-btn" onclick="openFormatChoice('commercial', '🏢 Коммерция')">🏢 Коммерция</div>
+            <div class="tpl-btn" onclick="openFormatChoice('work', '💼 Трудовой')">💼 Трудовой</div>
+            <div class="tpl-btn" onclick="openFormatChoice('service', '🛠 Услуги')">🛠 Услуги</div>
+            <div class="tpl-btn" onclick="openFormatChoice('power', '📜 Доверенность')">📜 Доверенность</div>
+            <div class="tpl-btn" onclick="openFormatChoice('claim', '✉️ Претензия')">✉️ Претензия</div>
+            <div class="tpl-btn" onclick="openFormatChoice('suit', '🏛 Иск в суд')">🏛 Иск в суд</div>
+            <div class="tpl-btn" onclick="openFormatChoice('receipt', '📝 Расписка')">📝 Расписка</div>
+            <div class="tpl-btn" onclick="openFormatChoice('loan', '💰 Займ')">💰 Займ</div>
+            <div class="tpl-btn" onclick="openFormatChoice('gift', '🎁 Дарение')">🎁 Дарение</div>
+        </div>
+
+        <div class="custom-gen">
+            <div style="font-weight: bold; font-size: 14px; margin-bottom: 8px; color: #81d4fa;">Индивидуальный проект</div>
+            <button class="gen-btn" onclick="sendCustomDoc()">Описать документ в чате</button>
+        </div>
+    </div>
+
+    <div id="format-screen" class="container hidden">
+        <button class="back-btn" onclick="openDocMenu()">← К списку документов</button>
+        <div class="header">
+            <h1 id="format-title">Название</h1>
+            <p>Как вы хотите его получить?</p>
+        </div>
+        <button class="btn-primary" onclick="startForm()">📝 Заполнить онлайн (Готовый файл)</button>
+        <button class="btn-secondary" onclick="downloadBlank()">📄 Скачать пустой бланк (Для ручки)</button>
+    </div>
+
+    <div id="form-screen" class="container hidden">
+        <button class="back-btn" onclick="goBackToFormat()">← Назад</button>
+        <div class="header">
+            <h1 id="form-title">Анкета</h1>
+            <p>Для демо используйте вымышленные данные. Анкета уйдёт боту через Telegram.</p>
+        </div>
+
+        <div id="dynamic-fields">
+            </div>
+
+        <p id="form-error" role="alert"></p>
+        <p id="form-bytes" aria-live="polite"></p>
+        <button class="gen-btn" style="margin-top: 15px;" onclick="submitForm()">Сформировать и отправить</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram?.WebApp;
+        tg?.expand();
+        const formsReady = fetch('forms.json', {cache: 'no-cache'}).then(response => {
+            if (!response.ok) throw new Error('schema');
+            return response.json();
+        });
+        formsReady.catch(() => {});
+        const drafts = new Map();
+        const encode = new TextEncoder();
+        const LIMIT = 4096;
+        tg?.enableClosingConfirmation?.();
+
+        function sendPayload(data, showError) {
+            const payload = JSON.stringify(data);
+            if (encode.encode(payload).length > LIMIT) {
+                showError('Объём анкеты превышает 4096 байт. Сократите длинные поля. Введённые данные сохранены на экране.');
+                return false;
+            }
+            try {
+                if (!tg?.sendData) throw new Error('telegram');
+                tg.sendData(payload);
+                return true;
+            } catch {
+                showError('Telegram не принял данные. Откройте приложение кнопкой меню в личном чате с ботом и повторите отправку.');
+                return false;
+            }
+        }
+
+        let currentDocType = '';
+        let currentDocTitle = '';
+
+
+
+        // Функции навигации
+        function hideAll() {
+            document.getElementById('main-screen').classList.add('hidden');
+            document.getElementById('doc-screen').classList.add('hidden');
+            document.getElementById('format-screen').classList.add('hidden');
+            document.getElementById('form-screen').classList.add('hidden');
+        }
+
+        function openDocMenu() {
+            hideAll();
+            document.getElementById('doc-screen').classList.remove('hidden');
+        }
+
+        function openMainMenu() {
+            hideAll();
+            document.getElementById('main-screen').classList.remove('hidden');
+        }
+
+        function goBackToFormat() {
+            hideAll();
+            document.getElementById('format-screen').classList.remove('hidden');
+        }
+
+        // Вызов промежуточного экрана
+        function openFormatChoice(type, title) {
+            currentDocType = type;
+            currentDocTitle = title;
+            document.getElementById('format-title').innerText = title;
+            hideAll();
+            document.getElementById('format-screen').classList.remove('hidden');
+        }
+
+        function downloadBlank() {
+            sendPayload({action: 'download_blank_' + currentDocType}, alert);
+        }
+
+        function formFields() {
+            return [...document.querySelectorAll('#dynamic-fields input, #dynamic-fields textarea')];
+        }
+
+        function remember() {
+            if (!formFields().length) return;
+            drafts.set(currentDocType, Object.fromEntries(formFields().map(input => [input.id, input.value])));
+        }
+
+        function formPayload() {
+            remember();
+            return {action: 'fill_doc_' + currentDocType, fields: drafts.get(currentDocType) || {}};
+        }
+
+        function showBytes() {
+            document.getElementById('form-bytes').textContent =
+                encode.encode(JSON.stringify(formPayload())).length + ' из ' + LIMIT + ' байт';
+        }
+
+        async function startForm() {
+            const key = currentDocType;
+            let fields;
+            try {
+                fields = (await formsReady)[key];
+            } catch {
+                alert('Не удалось загрузить анкету. Откройте приложение заново.');
+                return;
+            }
+            if (!fields || key !== currentDocType) return;
+            document.getElementById('form-title').textContent = currentDocTitle;
+            document.getElementById('form-error').textContent = '';
+            const container = document.getElementById('dynamic-fields');
+            container.replaceChildren();
+            const draft = drafts.get(key) || {};
+            for (const field of fields) {
+                if (field.type === 'header') {
+                    const heading = document.createElement('div');
+                    heading.className = 'section-title';
+                    heading.textContent = field.label;
+                    container.appendChild(heading);
+                    continue;
+                }
+                const group = document.createElement('div');
+                group.className = 'form-group';
+                const label = document.createElement('label');
+                label.htmlFor = field.id;
+                label.textContent = field.label + (field.required ? ' *' : '');
+                const input = document.createElement(field.type === 'textarea' ? 'textarea' : 'input');
+                input.id = field.id;
+                input.required = Boolean(field.required);
+                input.autocomplete = 'off';
+                if (field.type !== 'textarea') {
+                    input.type = ['date', 'number'].includes(field.type) ? field.type : 'text';
+                    if (['money', 'decimal'].includes(field.type)) input.inputMode = 'decimal';
+                    if (field.type === 'number') input.min = '0';
+                }
+                input.value = draft[field.id] || '';
+                input.addEventListener('input', () => {
+                    input.setCustomValidity('');
+                    showBytes();
+                });
+                input.dataset.kind = field.type;
+                group.append(label, input);
+                container.appendChild(group);
+            }
+            showBytes();
+            hideAll();
+            document.getElementById('form-screen').classList.remove('hidden');
+        }
+
+        function submitForm() {
+            for (const input of formFields()) {
+                const value = input.value.trim();
+                const kind = input.dataset.kind;
+                const amount = value.replace(/[ \u00a0]/g, '');
+                let error = '';
+                if (input.required && !value) error = 'Заполните обязательное поле.';
+                if (value && ['money','decimal'].includes(kind) && !/^[0-9]{1,12}([,.][0-9]{1,2})?$/.test(amount)) {
+                    error = 'Введите неотрицательное число с точностью до двух знаков.';
+                }
+                if (value && kind === 'number' && !/^[0-9]{1,12}$/.test(amount)) error = 'Введите целое число.';
+                if (value && ['payment_day','advance_date','salary_date'].includes(input.id) &&
+                    (+amount < 1 || +amount > 31)) error = 'Введите число месяца от 1 до 31.';
+                if (encode.encode(value).length > 3600) error = 'Сократите текст в этом поле.';
+                input.setCustomValidity(error);
+                if (!input.reportValidity()) return;
+            }
+            const error = document.getElementById('form-error');
+            error.textContent = '';
+            sendPayload(formPayload(), message => { error.textContent = message; });
+        }
+
+        function sendSimpleAction(action) {
+            sendPayload({action}, alert);
+        }
+
+        function sendCustomDoc() {
+            sendSimpleAction('create_doc_custom');
+        }
+    </script>
+</body>
+</html>
